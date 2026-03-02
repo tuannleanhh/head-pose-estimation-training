@@ -1,0 +1,61 @@
+{
+    "name": "headpose_train",
+    "n_gpu": 1,
+
+    "arch": {
+        "type": "HopeNet",
+        "args": {
+            "num_classes": 66
+        }
+    },
+    "data_loader": {
+        "type": "BIWIDataLoader",
+        "args":{
+            "data_dir": "/home/vietnv/1t2/dev/headpose/hopenet/datasets/hpdb",
+            "batch_size": 128,
+            "shuffle": true,
+            "validation_split": 0.05,
+            "num_workers": 2
+        }
+    },
+    "optimizer": {
+        "type": "Adam",
+        "args":{
+            "lr": 0.00001,
+            "weight_decay": 0,
+            "amsgrad": true
+        }
+    },
+    "loss": {
+        "type": "MultiLoss",
+        "args": {
+            "classes": [-99, -96, -93, -90, -87, -84, -81, -78, -75, -72, -69, -66, -63, -60, -57, -54, -51, -48,
+                        -45, -42, -39, -36, -33, -30, -27, -24, -21, -18, -15, -12, -9, -6, -3, 0, 3, 6, 9, 12, 15, 18,
+                        21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84, 87, 90,
+                        93, 96],
+            "alpha": 1.0
+        }
+    },
+    "metrics":[
+        "mae"
+    ],
+    "lr_scheduler": {
+        "type": "StepLR",
+        "args": {
+            "step_size": 50,
+            "gamma": 0.1
+        }
+    },
+    "trainer": {
+        "epochs": 50,
+
+        "save_dir": "saved/",
+        "save_period": 1,
+        "verbosity": 2,
+
+        "monitor": "min val_loss",
+        "early_stop": 0,
+
+        "tensorboard": false
+    }
+}
